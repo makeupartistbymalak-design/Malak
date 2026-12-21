@@ -11,8 +11,8 @@ Deno.serve(async(req)=>{
  const {data:profile}=await admin.from("profiles").select("role").eq("id",user.id).single();
  if(profile?.role!=="admin")return new Response("Forbidden",{status:403,headers:cors});
  const body=await req.json();const {user_id,title,message,data}=body;
- if(typeof title!=="string"||typeof message!=="string"||!title.trim()||!message.trim())return new Response("title and message are required",{status:400,headers:cors});
- const query=admin.from("device_tokens").select("expo_push_token");if(user_id)query.eq("user_id",user_id);
+ if(typeof user_id!=="string"||typeof title!=="string"||typeof message!=="string"||!title.trim()||!message.trim())return new Response("title and message are required",{status:400,headers:cors});
+ const query=admin.from("device_tokens").select("expo_push_token").eq("user_id",user_id);
  const {data:tokens,error}=await query;if(error)return new Response(error.message,{status:500,headers:cors});
  const {error:insertError}=await admin.from("notifications").insert({user_id:user_id??null,title:title.trim(),body:message.trim(),kind:"admin_message"});
  if(insertError)return new Response(insertError.message,{status:500,headers:cors});
