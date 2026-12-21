@@ -1,7 +1,16 @@
-describe("booking form validation", () => {
-  it("requires a client name and service", () => {
-    const valid = (name: string, service: string) => Boolean(name.trim() && service.trim());
-    expect(valid("", "Bridal makeup")).toBe(false);
-    expect(valid("Sara", "Bridal makeup")).toBe(true);
-  });
+import { validateBooking, BookingInput } from "../src/lib/booking";
+const valid: BookingInput = {
+ fullName:"Sara Amrani",phone:"+212612345678",email:"sara@example.com",serviceId:"bridal",
+ eventType:"Wedding",date:"2027-06-12",time:"14:30",locationType:"studio",notes:"",
+};
+describe("appointment request validation",()=>{
+ it("accepts a valid studio booking",()=>expect(validateBooking(valid)).toBeNull());
+ it("requires a customer name",()=>expect(validateBooking({...valid,fullName:"  "})).toBe("fullName"));
+ it("rejects invalid phone numbers",()=>expect(validateBooking({...valid,phone:"123"})).toBe("phone"));
+ it("requires a service",()=>expect(validateBooking({...valid,serviceId:""})).toBe("service"));
+ it("validates date and time format",()=>{
+  expect(validateBooking({...valid,date:"12/06/2027"})).toBe("date");
+  expect(validateBooking({...valid,time:"25:99"})).toBe("time");
+ });
+ it("requires an address for home service",()=>expect(validateBooking({...valid,locationType:"home",eventAddress:" "})).toBe("eventAddress"));
 });
