@@ -1,4 +1,7 @@
 name: Expo app checks and web build
+concurrency:
+  group: malak-ci-${{ github.ref }}
+  cancel-in-progress: true
 on:
   push:
     branches: [main, master]
