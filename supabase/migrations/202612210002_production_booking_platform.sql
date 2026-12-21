@@ -271,7 +271,7 @@ begin
  if p_appointment_date < (now() at time zone 'Africa/Casablanca')::date then raise exception 'Please choose a future date.'; end if;
  select * into av from public.availability where day_of_week=extract(dow from p_appointment_date)::int and is_working=true;
  if not found or av.opens_at is null then raise exception 'Availability is not configured for this day yet. Please contact Malak.'; end if;
- finish:=p_start_time + make_interval(mins=>svc.duration_minutes+av.buffer_minutes);
+ if extract(epoch from p_start_time)::integer + (svc.duration_minutes+av.buffer_minutes)*60 > 86400 then raise exception 'This duration cannot fit within the selected day.'; end if;\n finish:=p_start_time + make_interval(mins=>svc.duration_minutes+av.buffer_minutes);
  if p_start_time<av.opens_at or finish>av.closes_at then raise exception 'The selected time is outside working hours.'; end if;
  if av.break_starts_at is not null and tsrange(p_appointment_date+p_start_time,p_appointment_date+finish,'[)') && tsrange(p_appointment_date+av.break_starts_at,p_appointment_date+coalesce(av.break_ends_at,av.break_starts_at),'[)') then raise exception 'The selected time overlaps a break.'; end if;
  if exists(select 1 from public.blocked_dates where blocked_date=p_appointment_date) then raise exception 'This date is unavailable.'; end if;
