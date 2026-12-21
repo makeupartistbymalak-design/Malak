@@ -1,7 +1,7 @@
 import {useEffect,useState} from "react";import {ScrollView,Text,View,TextInput,Pressable,StyleSheet,Alert,ActivityIndicator} from "react-native";import {supabase} from "../../src/lib/supabase";
 const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 type Day={day_of_week:number;is_working:boolean;opens_at:string;closes_at:string;break_starts_at:string;break_ends_at:string;buffer_minutes:number;minimum_notice_hours:number};
-const defaults=days.map((_,i)=>({day_of_week:i,is_working:i!==0,opens_at:"09:00",closes_at:"18:00",break_starts_at:"",break_ends_at:"",buffer_minutes:15,minimum_notice_hours:24}));
+const defaults=days.map((_,i)=>({day_of_week:i,is_working:false,opens_at:"",closes_at:"",break_starts_at:"",break_ends_at:"",buffer_minutes:15,minimum_notice_hours:24}));
 export default function AdminAvailability(){const [allowed,setAllowed]=useState(false);const [loading,setLoading]=useState(true);const [rows,setRows]=useState<Day[]>(defaults);
 useEffect(()=>{const load=async()=>{if(!supabase){setLoading(false);return;}const {data:{user}}=await supabase.auth.getUser();if(!user){setLoading(false);return;}const {data:p}=await supabase.from("profiles").select("role").eq("id",user.id).single();if(p?.role!=="admin"){setLoading(false);return;}setAllowed(true);const {data}=await supabase.from("availability").select("*");if(data?.length)setRows(defaults.map(d=>({...d,...data.find(x=>x.day_of_week===d.day_of_week)})));setLoading(false)};void load()},[]);
 const patch=(i:number,k:keyof Day,v:any)=>setRows(old=>old.map(x=>x.day_of_week===i?{...x,[k]:v}:x));
