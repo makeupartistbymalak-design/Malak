@@ -10,17 +10,28 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.malak.makeupartist"
     },
-    "android": {},
+    "android": {
+      "package": "com.malak.makeupartist",
+      "adaptiveIcon": {
+        "backgroundColor": "#F8EDE7"
+      }
+    },
     "web": {
-      "bundler": "metro"
+      "bundler": "metro",
+      "output": "static"
     },
     "plugins": [
       "expo-router"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "splash": {
+      "backgroundColor": "#F8EDE7",
+      "resizeMode": "contain"
     }
   }
 }
