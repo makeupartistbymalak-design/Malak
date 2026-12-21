@@ -177,7 +177,32 @@ insert into public.services(slug,name,description,duration_minutes,sort_order) v
  ('natural','Natural makeup','Fresh, effortless beauty.',60,5),
  ('special','Special occasion makeup','A bespoke look for meaningful moments.',60,6),
  ('photoshoot','Photoshoot makeup','Camera-ready makeup for your shoot.',60,7)
-on conflict(slug) do nothing;
+on conflict(slug) do nothing;\n
+insert into public.service_translations(service_id,locale,name,description)
+select id,'fr',
+ case slug when 'bridal' then 'Maquillage mariée' when 'engagement' then 'Maquillage fiançailles' when 'soft-glam' then 'Maquillage soft glam' when 'evening' then 'Maquillage soirée' when 'natural' then 'Maquillage naturel' when 'special' then 'Occasion spéciale' else 'Maquillage shooting' end,
+ case slug when 'bridal' then 'Un maquillage sur mesure pour votre mariage.' when 'engagement' then 'Un teint lumineux pour vos fiançailles.' when 'soft-glam' then 'Une mise en beauté douce et raffinée.' when 'evening' then 'Un maquillage élégant pour vos soirées.' when 'natural' then 'Une beauté fraîche et naturelle.' when 'special' then 'Un look sur mesure pour vos moments précieux.' else 'Un maquillage adapté à la photographie.' end
+from public.services where slug in ('bridal','engagement','soft-glam','evening','natural','special','photoshoot')
+on conflict(service_id,locale) do update set name=excluded.name,description=excluded.description;
+insert into public.service_translations(service_id,locale,name,description)
+select id,'en',
+ case slug when 'bridal' then 'Bridal makeup' when 'engagement' then 'Engagement makeup' when 'soft-glam' then 'Soft glam makeup' when 'evening' then 'Evening makeup' when 'natural' then 'Natural makeup' when 'special' then 'Special occasion makeup' else 'Photoshoot makeup' end,
+ description
+from public.services where slug in ('bridal','engagement','soft-glam','evening','natural','special','photoshoot')
+on conflict(service_id,locale) do update set name=excluded.name,description=excluded.description;
+insert into public.service_translations(service_id,locale,name,description)
+select id,'ar',
+ case slug when 'bridal' then 'مكياج العروس' when 'engagement' then 'مكياج الخطوبة' when 'soft-glam' then 'مكياج ناعم' when 'evening' then 'مكياج السهرة' when 'natural' then 'مكياج طبيعي' when 'special' then 'مكياج للمناسبات' else 'مكياج التصوير' end,
+ case slug when 'bridal' then 'إطلالة خاصة ليوم زفافك.' when 'engagement' then 'إطلالة مشرقة لحفل خطوبتك.' when 'soft-glam' then 'إطلالة ناعمة وأنيقة.' when 'evening' then 'مكياج أنيق للمساء.' when 'natural' then 'جمال طبيعي ومنعش.' when 'special' then 'إطلالة خاصة لمناسباتك.' else 'مكياج مناسب لجلسات التصوير.' end
+from public.services where slug in ('bridal','engagement','soft-glam','evening','natural','special','photoshoot')
+on conflict(service_id,locale) do update set name=excluded.name,description=excluded.description;
+insert into public.service_translations(service_id,locale,name,description)
+select id,'ary',
+ case slug when 'bridal' then 'ماكياج العروسة' when 'engagement' then 'ماكياج الخطوبة' when 'soft-glam' then 'سوفت غلام' when 'evening' then 'ماكياج السهرة' when 'natural' then 'ماكياج طبيعي' when 'special' then 'ماكياج المناسبات' else 'ماكياج التصاور' end,
+ case slug when 'bridal' then 'إطلالة زوينة ومميزة نهار العرس.' when 'engagement' then 'إطلالة مشرقة للخطوبة ديالك.' when 'soft-glam' then 'ماكياج ناعم وراقي.' when 'evening' then 'ماكياج أنيق للسهرات.' when 'natural' then 'جمال طبيعي ومنعش.' when 'special' then 'إطلالة خاصة للمناسبات ديالك.' else 'ماكياج مناسب للتصاور.' end
+from public.services where slug in ('bridal','engagement','soft-glam','evening','natural','special','photoshoot')
+on conflict(service_id,locale) do update set name=excluded.name,description=excluded.description;
+
 
 alter table public.profiles enable row level security;
 alter table public.services enable row level security;
