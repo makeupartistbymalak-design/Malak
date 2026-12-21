@@ -1,32 +1,79 @@
 # Make Up Artist by Malak
 
-Premium Expo / React Native starter for Malak's Moroccan makeup business. French is the default language; Arabic and Moroccan Darija use RTL direction metadata (the initial screens are translated, but full visual RTL mirroring still needs QA and polish). Currency is MAD. Timezone is Africa/Casablanca.
+Premium Expo / React Native application for Malak's makeup business in Morocco.
+
+**Brand:** Make Up Artist by Malak  
+**Tagline:** Enhancing Beauty, Creating Confidence.  
+**Currency/time zone:** MAD · Africa/Casablanca  
+**Phone / WhatsApp:** +212 679 338 997 · https://wa.me/212679338997  
+**Instagram:** https://www.instagram.com/malak___makeup_artist/
 
 ## Implementation status
 
-Included: Expo SDK 54 / React Native / TypeScript / Expo Router; customer home, service catalogue, booking request form, portfolio placeholder gallery, profile/language selector and WhatsApp/Instagram/call links; French, Arabic, Moroccan Darija and English starter translations; Supabase client configuration with demo mode; PostgreSQL migration with core business tables and RLS; EAS build profiles and Cloudflare Pages web-export workflow template; basic catalogue tests.
+This repository is an actively developed application, not a finished production service. Current code includes:
+- Expo SDK 54, React Native, TypeScript, Expo Router, EAS configuration and web export.
+- Premium blush / rose / champagne customer UI with home, services, portfolio, booking request, profile and account sign-in/registration screens.
+- French default language plus English, Arabic and Moroccan Darija translation resources; Arabic and Darija are marked RTL. Visual RTL/device QA is still required.
+- Business contact links, MAD display, cash-at-appointment wording and prices shown as “Price on request”.
+- Supabase client configured to fail safely into demo mode when public environment variables are absent.
+- Supabase schema for profiles, services/translations, availability, blocked dates, appointments, status history, customer notes, cash payments, portfolio, reviews, notifications, device tokens and business settings.
+- Authenticated appointment request RPC with server-side working-hours, blocked-date, minimum-notice and overlap checks; booking requires an authenticated customer and configured availability.
+- Admin route with server-backed role check, appointment review/status actions and cash payment recording.
+- Basic booking validation tests and GitHub Actions typecheck/test/web-export steps.
 
-Not yet production-complete: secure auth screens/password recovery, fully interactive availability calendar and slot picker, cancellation/rescheduling workflows, push notification delivery, admin CRUD/calendar/revenue/customer screens, storage upload UI, CSV export, account deletion endpoint, legal documents and complete RTL visual QA. Demo booking does not persist a booking; it prompts the customer to contact Malak. Production booking requires Supabase and a signed-in customer.
+Still required before a production launch:
+- Apply and validate the migrations on a real Supabase project; configure working hours, prices and actual service durations.
+- Full admin service/availability/portfolio/customer management, CSV exports and reporting screens.
+- Complete cancellation/rescheduling workflow, push delivery backend/Edge Functions, account deletion workflow, and notification automation.
+- Full RTL, accessibility, device, integration and security QA; rate limiting/abuse controls and backup/retention policies.
+- Replace sample gallery imagery with Malak-approved photos. Current remote gallery pictures are clearly demo placeholders.
+- Complete the privacy and terms templates and obtain Moroccan legal/CNDP review.
+- Set up verified app store assets, support email and production EAS project.
 
-## Requirements and local setup
+## Local setup
 
-Node.js 20.19.4 or newer (Node 22 recommended).
+Use Node.js 20.19.4+ (Node 22 recommended).
 
 ```bash
+git clone https://github.com/makeupartistbymalak-design/Malak.git
+cd Malak
 cp .env.example .env
 npm install
 npx expo start
 ```
 
-## Supabase
+Set public Supabase configuration in `.env`:
 
-Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY in .env. Apply supabase/migrations/202612210001_initial_schema.sql. Never put the service_role key in the app. Create service records and configure availability before accepting live bookings.
+```env
+EXPO_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+EXPO_PUBLIC_DEMO_MODE=false
+```
 
-## Cloudflare Pages
+Never put a Supabase service-role key in an Expo public variable or mobile bundle.
 
-Cloudflare Pages hosts the exported web version, not native iOS/Android apps. Configure a Pages project named malak-makeup-web with Git integration. Build command: `npx expo export --platform web`; output directory: `dist`. EAS is used for native builds.
+## Supabase setup
+
+1. Create a Supabase project.
+2. Apply migrations in order from `supabase/migrations` using the Supabase CLI or SQL editor.
+3. Add the URL and anon/publishable key to `.env`.
+4. Create a customer account for Malak, then follow `supabase/ADMIN_SETUP.md` to promote that exact profile to administrator using trusted SQL.
+5. Configure weekly availability and review seeded service durations. Set prices only after Malak confirms them.
+6. Test a customer request and admin confirmation using separate customer/admin accounts.
+
+Booking requests are not available until availability is configured. The customer must sign in. The app does not claim WhatsApp automation; contact links open WhatsApp directly.
+
+## Tests and checks
+
+```bash
+npm run typecheck
+npm test -- --runInBand
+npx expo export --platform web
+```
 
 ## Native builds
+
+Install EAS CLI and authenticate:
 
 ```bash
 npx eas-cli login
@@ -35,6 +82,19 @@ npm run eas:build:android
 npm run eas:build:ios
 ```
 
-## Before launch
+The EAS preview profile creates an internal Android build suitable for APK distribution when configured accordingly. Production Android builds produce AAB by default. iOS builds require an Apple Developer account and signing setup. Follow Apple App Store and Google Play current review requirements before publication.
 
-Replace placeholder gallery assets with Malak-approved portfolio images; confirm city/address, service prices, durations, travel fees and opening hours; complete booking validation and admin workflows; review Moroccan CNDP Law 09-08 privacy requirements; run device tests and accessibility checks.
+## Cloudflare Pages
+
+Cloudflare Pages hosts the web export only; iOS and Android builds use EAS. Configure:
+- Repository: `makeupartistbymalak-design/Malak`
+- Production branch: `main`
+- Build command: `npx expo export --platform web`
+- Output directory: `dist`
+- Node.js: 20.19.4+
+
+See `CLOUDFLARE_DEPLOY.md`.
+
+## Legal and privacy
+
+See `docs/PRIVACY_POLICY_TEMPLATE.md` and `docs/TERMS_TEMPLATE.md`. They are drafts, not legal advice. Complete the business contact/address fields and obtain review for Moroccan Law 09-08 and applicable CNDP requirements before public release.
