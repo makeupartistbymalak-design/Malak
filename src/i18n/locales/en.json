@@ -48,8 +48,16 @@
   "softGlam": "Soft glam",
   "evening": "Evening makeup",
   "natural": "Natural makeup",
-  "special": "Special occasion",
+  "special": "Special occasion makeup",
   "photoshoot": "Photoshoot makeup",
   "portfolioNote": "Demo gallery — replace with Malak’s own work.",
-  "durationPending": "Duration to be confirmed"
+  "durationPending": "Duration to be confirmed",
+  "bridalDescription": "A bespoke bridal look for your wedding day.",
+  "engagementDescription": "A luminous look for your engagement.",
+  "soft-glam": "Soft glam makeup",
+  "soft-glamDescription": "Soft definition and a polished finish.",
+  "eveningDescription": "Elegant makeup for evening occasions.",
+  "naturalDescription": "Fresh, effortless beauty.",
+  "specialDescription": "A bespoke look for meaningful moments.",
+  "photoshootDescription": "Camera-ready makeup for your shoot."
 }
