@@ -169,7 +169,7 @@ create table if not exists public.business_settings (
 );
 insert into public.business_settings(id) values(true) on conflict(id) do nothing;
 
--- No business prices or address are invented. Durations are editable starting estimates.
+-- No business prices or durations are invented. 60 is a technical placeholder; booking is blocked until an admin confirms a duration.
 insert into public.services(slug,name,description,duration_minutes,sort_order) values
  ('bridal','Bridal makeup','A bespoke bridal look for your wedding day.',60,1),
  ('engagement','Engagement makeup','A radiant look for your engagement celebration.',60,2),
