@@ -22,7 +22,7 @@ export async function requestBooking(input: BookingInput) {
   if (!supabase) throw new Error("DEMO_MODE");
   const { data, error } = await supabase.rpc("request_appointment", {
     p_customer_name: input.fullName.trim(), p_phone: input.phone.trim(),
-    p_email: input.email?.trim() || null, p_service_id: input.serviceId,
+    p_email: input.email?.trim() || null, p_service_slug: input.serviceId,
     p_event_type: input.eventType.trim(), p_event_address: input.eventAddress?.trim() || null,
     p_appointment_date: input.date, p_start_time: input.time,
     p_location_type: input.locationType, p_notes: input.notes?.trim() || null,
