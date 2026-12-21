@@ -48,8 +48,16 @@
   "softGlam": "سوفت غلام",
   "evening": "مكياج السهرة",
   "natural": "مكياج طبيعي",
-  "special": "مناسبات خاصة",
+  "special": "مكياج للمناسبات",
   "photoshoot": "مكياج التصوير",
   "portfolioNote": "معرض تجريبي — استبدليه بصور أعمال ملاك.",
-  "durationPending": "المدة قيد التأكيد"
+  "durationPending": "المدة قيد التأكيد",
+  "bridalDescription": "إطلالة خاصة ليوم زفافك.",
+  "engagementDescription": "إطلالة مشرقة لحفل خطوبتك.",
+  "soft-glam": "مكياج ناعم",
+  "soft-glamDescription": "إطلالة ناعمة وأنيقة.",
+  "eveningDescription": "مكياج أنيق للمساء.",
+  "naturalDescription": "جمال طبيعي ومنعش.",
+  "specialDescription": "إطلالة خاصة لمناسباتك.",
+  "photoshootDescription": "مكياج مناسب لجلسات التصوير."
 }
