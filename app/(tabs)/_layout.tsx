@@ -1,11 +1,2 @@
-import { Tabs } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
-export default function TabLayout() {
-  return <Tabs screenOptions={{headerShown:false,tabBarActiveTintColor:"#9b526c",tabBarStyle:{backgroundColor:"#fff",borderTopColor:"#f0dce4"}}}>
-    <Tabs.Screen name="index" options={{title:"Home",tabBarIcon:({color,size})=><Ionicons name="home-outline" color={color} size={size}/>}}/>
-    <Tabs.Screen name="services" options={{title:"Services",tabBarIcon:({color,size})=><Ionicons name="sparkles-outline" color={color} size={size}/>}}/>
-    <Tabs.Screen name="book" options={{title:"Book",tabBarIcon:({color,size})=><Ionicons name="calendar-outline" color={color} size={size}/>}}/>
-    <Tabs.Screen name="portfolio" options={{title:"Portfolio",tabBarIcon:({color,size})=><Ionicons name="images-outline" color={color} size={size}/>}}/>
-    <Tabs.Screen name="profile" options={{title:"Profile",tabBarIcon:({color,size})=><Ionicons name="person-outline" color={color} size={size}/>}}/>
-  </Tabs>;
-}
+import {Tabs} from "expo-router";import {Ionicons} from "@expo/vector-icons";import {useTranslation} from "react-i18next";
+export default function TabLayout(){const {t}=useTranslation();return <Tabs screenOptions={{headerShown:false,tabBarActiveTintColor:"#B76E79",tabBarInactiveTintColor:"#927e76",tabBarStyle:{backgroundColor:"#fff",borderTopColor:"#eadbd4",height:62,paddingTop:5,paddingBottom:7}}}><Tabs.Screen name="index" options={{title:t("home"),tabBarIcon:({color,size})=><Ionicons name="home-outline" color={color} size={size}/>}}/><Tabs.Screen name="services" options={{title:t("services"),tabBarIcon:({color,size})=><Ionicons name="sparkles-outline" color={color} size={size}/>}}/><Tabs.Screen name="book" options={{title:t("book"),tabBarIcon:({color,size})=><Ionicons name="calendar-outline" color={color} size={size}/>}}/><Tabs.Screen name="portfolio" options={{title:t("portfolio"),tabBarIcon:({color,size})=><Ionicons name="images-outline" color={color} size={size}/>}}/><Tabs.Screen name="profile" options={{title:t("profile"),tabBarIcon:({color,size})=><Ionicons name="person-outline" color={color} size={size}/>}}/></Tabs>}
