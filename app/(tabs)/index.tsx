@@ -1,0 +1,6 @@
+import { View, Text, StyleSheet, Pressable } from "react-native";
+import { Link } from "expo-router";
+export default function Home() {
+  return <View style={s.page}><Text style={s.eyebrow}>BEAUTY • ELEGANCE • YOU</Text><Text style={s.title}>Make Up Artist{"\n"}by Malak</Text><Text style={s.body}>Feel confident. Look unforgettable.</Text><Link href="/(tabs)/book" asChild><Pressable style={s.button}><Text style={s.buttonText}>Book your appointment</Text></Pressable></Link><Link href="/(tabs)/services"><Text style={s.link}>Explore services →</Text></Link></View>;
+}
+const s=StyleSheet.create({page:{flex:1,justifyContent:"center",padding:28,backgroundColor:"#fff7fa"},eyebrow:{letterSpacing:2,color:"#b77a8e",fontWeight:"700"},title:{fontSize:42,lineHeight:50,fontWeight:"700",color:"#8f4e65",marginTop:16},body:{fontSize:17,color:"#725b63",marginVertical:20},button:{backgroundColor:"#9b526c",padding:16,borderRadius:14,alignItems:"center"},buttonText:{color:"white",fontWeight:"700"},link:{color:"#9b526c",marginTop:22,fontWeight:"600"}});
