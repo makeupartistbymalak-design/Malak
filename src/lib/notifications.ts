@@ -1,4 +1,5 @@
-import {Platform} from "react-native";import Constants from "expo-constants";import * as Notifications from "expo-notifications";import {supabase} from "./supabase";\nNotifications.setNotificationHandler({handleNotification:async()=>({shouldShowAlert:true,shouldPlaySound:true,shouldSetBadge:false})});
+import {Platform} from "react-native";import Constants from "expo-constants";import * as Notifications from "expo-notifications";import {supabase} from "./supabase";
+Notifications.setNotificationHandler({handleNotification:async()=>({shouldShowAlert:true,shouldPlaySound:true,shouldSetBadge:false})});
 export async function registerPushNotifications(){
  if(Platform.OS==="web"||!supabase)return null;
  const current=await Notifications.getPermissionsAsync();let status=current.status;
