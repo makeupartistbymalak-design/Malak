@@ -1,0 +1,3 @@
+import { View, Text, StyleSheet } from "react-native";
+export default function Portfolio() { return <View style={s.page}><Text style={s.title}>Portfolio</Text><Text style={s.body}>Malak’s makeup gallery will be added here. Add your approved portfolio photos to the app assets.</Text></View>; }
+const s=StyleSheet.create({page:{flex:1,backgroundColor:"#fff7fa",padding:24},title:{fontSize:28,fontWeight:"700",color:"#9b526c"},body:{marginTop:14,fontSize:16}});
