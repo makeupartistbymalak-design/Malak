@@ -21,7 +21,7 @@ create table if not exists public.services (
  name text not null,
  description text not null default '',
  price_mad numeric(10,2) check (price_mad is null or price_mad >= 0),
- duration_minutes integer not null default 60 check(duration_minutes between 15 and 600),
+ duration_minutes integer not null default 60 check(duration_minutes between 15 and 600),\n duration_configured boolean not null default false,
  active boolean not null default true,
  home_service_enabled boolean not null default false,
  home_fee_mad numeric(10,2) not null default 0 check(home_fee_mad>=0),
@@ -170,13 +170,13 @@ insert into public.business_settings(id) values(true) on conflict(id) do nothing
 
 -- No business prices or address are invented. Durations are editable starting estimates.
 insert into public.services(slug,name,description,duration_minutes,sort_order) values
- ('bridal','Bridal makeup','A bespoke bridal look for your wedding day.',120,1),
- ('engagement','Engagement makeup','A radiant look for your engagement celebration.',90,2),
- ('soft-glam','Soft glam makeup','Soft definition and a polished finish.',90,3),
- ('evening','Evening makeup','Elegant makeup for evening occasions.',90,4),
+ ('bridal','Bridal makeup','A bespoke bridal look for your wedding day.',60,1),
+ ('engagement','Engagement makeup','A radiant look for your engagement celebration.',60,2),
+ ('soft-glam','Soft glam makeup','Soft definition and a polished finish.',60,3),
+ ('evening','Evening makeup','Elegant makeup for evening occasions.',60,4),
  ('natural','Natural makeup','Fresh, effortless beauty.',60,5),
- ('special','Special occasion makeup','A bespoke look for meaningful moments.',90,6),
- ('photoshoot','Photoshoot makeup','Camera-ready makeup for your shoot.',90,7)
+ ('special','Special occasion makeup','A bespoke look for meaningful moments.',60,6),
+ ('photoshoot','Photoshoot makeup','Camera-ready makeup for your shoot.',60,7)
 on conflict(slug) do nothing;
 
 alter table public.profiles enable row level security;
@@ -240,7 +240,7 @@ begin
  if auth.uid() is null then raise exception 'Please sign in before requesting an appointment.'; end if;
  if length(trim(coalesce(p_customer_name,'')))<2 or length(trim(coalesce(p_phone,'')))<8 then raise exception 'Name and valid phone number are required.'; end if;
  select * into svc from public.services where slug=p_service_slug and active=true;
- if not found then raise exception 'This service is not available.'; end if;
+ if not found then raise exception 'This service is not available.'; end if;\n if not svc.duration_configured then raise exception 'Service duration is not configured yet. Please contact Malak.'; end if;
  if p_location_type not in ('studio','home') then raise exception 'Invalid service location.'; end if;
  if p_location_type='home' and (not svc.home_service_enabled or nullif(trim(coalesce(p_event_address,'')),'') is null) then raise exception 'Home service is not available for this service.'; end if;
  if p_appointment_date < (now() at time zone 'Africa/Casablanca')::date then raise exception 'Please choose a future date.'; end if;
