@@ -22,12 +22,14 @@ export async function restoreLanguage() {
   const saved = await AsyncStorage.getItem("malak.language");
   if (saved && ["fr","en","ar","ary"].includes(saved)) {
     await i18n.changeLanguage(saved);
-    I18nManager.allowRTL(isRTL(saved));\n    I18nManager.forceRTL(isRTL(saved));
+    I18nManager.allowRTL(isRTL(saved));
+    I18nManager.forceRTL(isRTL(saved));
   }
 }
 export async function changeLanguage(code: LanguageCode) {
   await i18n.changeLanguage(code);
   await AsyncStorage.setItem("malak.language", code);
-  I18nManager.allowRTL(isRTL(code));\n  I18nManager.forceRTL(isRTL(code));
+  I18nManager.allowRTL(isRTL(code));
+  I18nManager.forceRTL(isRTL(code));
 }
 export default i18n;
