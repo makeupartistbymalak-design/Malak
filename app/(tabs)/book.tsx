@@ -1,0 +1,9 @@
+import { useState } from "react";
+import { ScrollView, Text, TextInput, Pressable, StyleSheet, Alert } from "react-native";
+import { supabase } from "../../src/lib/supabase";
+export default function Book() {
+  const [name,setName]=useState(""); const [phone,setPhone]=useState(""); const [service,setService]=useState("Soft Glam"); const [date,setDate]=useState(""); const [time,setTime]=useState(""); const [notes,setNotes]=useState("");
+  const submit=async()=>{ if(!name.trim()||!phone.trim()||!date.trim()||!time.trim()){Alert.alert("Missing details","Please complete your name, phone, date and time.");return;} const {error}=await supabase.from("bookings").insert({customer_name:name,phone,requested_date:date,requested_time:time,notes,service_id:null}); if(error){Alert.alert("Booking request", "Please contact Malak on WhatsApp to complete your booking.");return;} Alert.alert("Request sent","Malak will contact you to confirm."); };
+  return <ScrollView style={s.page} contentContainerStyle={{padding:20}}><Text style={s.title}>Book an appointment</Text>{[[name,setName,"Your name"],[phone,setPhone,"Phone number"],[service,setService,"Service"],[date,setDate,"Date (YYYY-MM-DD)"],[time,setTime,"Time (HH:MM)"],[notes,setNotes,"Notes (optional)"]].map(([v,set,p]:any)=><TextInput key={p} value={v} onChangeText={set} placeholder={p} style={s.input}/ >)}<Pressable onPress={submit} style={s.button}><Text style={{color:"white",fontWeight:"700"}}>Send booking request</Text></Pressable></ScrollView>;
+}
+const s=StyleSheet.create({page:{flex:1,backgroundColor:"#fff7fa"},title:{fontSize:28,fontWeight:"700",color:"#9b526c",marginBottom:18},input:{backgroundColor:"white",padding:14,borderRadius:12,marginBottom:12},button:{backgroundColor:"#9b526c",padding:16,borderRadius:12,alignItems:"center"}});
