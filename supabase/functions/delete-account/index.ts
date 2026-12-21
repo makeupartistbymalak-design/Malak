@@ -7,7 +7,10 @@ Deno.serve(async(req)=>{
  const client=createClient(url,anon,{global:{headers:{Authorization:authorization}}});
  const {data:{user},error}=await client.auth.getUser();if(error||!user)return new Response("Unauthorized",{status:401});
  const admin=createClient(url,service);
- const {error:appointmentsError}=await admin.from("appointments").update({customer_id:null,customer_name:"Deleted customer",phone:"",email:null,event_address:null,notes:null}).eq("customer_id",user.id);\n if(appointmentsError)return new Response(appointmentsError.message,{status:500});\n await admin.from("reviews").update({customer_id:null,customer_name:"Deleted customer"}).eq("customer_id",user.id);\n const {error:deleteError}=await admin.auth.admin.deleteUser(user.id);
+ const {error:appointmentsError}=await admin.from("appointments").update({customer_id:null,customer_name:"Deleted customer",phone:"",email:null,event_address:null,notes:null}).eq("customer_id",user.id);
+ if(appointmentsError)return new Response(appointmentsError.message,{status:500});
+ await admin.from("reviews").update({customer_id:null,customer_name:"Deleted customer"}).eq("customer_id",user.id);
+ const {error:deleteError}=await admin.auth.admin.deleteUser(user.id);
  if(deleteError)return new Response(deleteError.message,{status:500});
  return new Response(JSON.stringify({deleted:true}),{headers:{"Content-Type":"application/json","Access-Control-Allow-Origin":"*"}});
 });
