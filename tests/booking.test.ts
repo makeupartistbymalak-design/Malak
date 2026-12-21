@@ -8,6 +8,8 @@ describe("appointment request validation",()=>{
  it("requires a customer name",()=>expect(validateBooking({...valid,fullName:"  "})).toBe("fullName"));
  it("rejects invalid phone numbers",()=>expect(validateBooking({...valid,phone:"123"})).toBe("phone"));
  it("requires a service",()=>expect(validateBooking({...valid,serviceId:""})).toBe("service"));
+ it("requires an event type",()=>expect(validateBooking({...valid,eventType:" "})).toBe("eventType"));
+ it("validates optional email when provided",()=>expect(validateBooking({...valid,email:"not-an-email"})).toBe("email"));
  it("validates date and time format",()=>{
   expect(validateBooking({...valid,date:"12/06/2027"})).toBe("date");
   expect(validateBooking({...valid,time:"25:99"})).toBe("time");
