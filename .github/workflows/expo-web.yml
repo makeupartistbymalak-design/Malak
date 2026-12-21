@@ -1,10 +1,10 @@
-name: Expo web build
+name: Expo app checks and web build
 on:
   push:
     branches: [main, master]
   pull_request:
 jobs:
-  web-build:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -12,6 +12,8 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - run: npm run typecheck
+      - run: npm test -- --runInBand
       - run: npx expo export --platform web
       - uses: actions/upload-artifact@v4
         with:
