@@ -1,0 +1,1 @@
+export const theme={colors:{background:"#fff7fa",primary:"#9b526c",accent:"#d9b36c",text:"#392b31",muted:"#876f78"},radius:{card:16,button:12}} as const;
