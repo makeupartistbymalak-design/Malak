@@ -21,7 +21,8 @@ create table if not exists public.services (
  name text not null,
  description text not null default '',
  price_mad numeric(10,2) check (price_mad is null or price_mad >= 0),
- duration_minutes integer not null default 60 check(duration_minutes between 15 and 600),\n duration_configured boolean not null default false,
+ duration_minutes integer not null default 60 check(duration_minutes between 15 and 600),
+ duration_configured boolean not null default false,
  active boolean not null default true,
  home_service_enabled boolean not null default false,
  home_fee_mad numeric(10,2) not null default 0 check(home_fee_mad>=0),
@@ -177,7 +178,8 @@ insert into public.services(slug,name,description,duration_minutes,sort_order) v
  ('natural','Natural makeup','Fresh, effortless beauty.',60,5),
  ('special','Special occasion makeup','A bespoke look for meaningful moments.',60,6),
  ('photoshoot','Photoshoot makeup','Camera-ready makeup for your shoot.',60,7)
-on conflict(slug) do nothing;\n
+on conflict(slug) do nothing;
+
 insert into public.service_translations(service_id,locale,name,description)
 select id,'fr',
  case slug when 'bridal' then 'Maquillage mariée' when 'engagement' then 'Maquillage fiançailles' when 'soft-glam' then 'Maquillage soft glam' when 'evening' then 'Maquillage soirée' when 'natural' then 'Maquillage naturel' when 'special' then 'Occasion spéciale' else 'Maquillage shooting' end,
@@ -265,13 +267,15 @@ begin
  if auth.uid() is null then raise exception 'Please sign in before requesting an appointment.'; end if;
  if length(trim(coalesce(p_customer_name,'')))<2 or length(trim(coalesce(p_phone,'')))<8 then raise exception 'Name and valid phone number are required.'; end if;
  select * into svc from public.services where slug=p_service_slug and active=true;
- if not found then raise exception 'This service is not available.'; end if;\n if not svc.duration_configured then raise exception 'Service duration is not configured yet. Please contact Malak.'; end if;
+ if not found then raise exception 'This service is not available.'; end if;
+ if not svc.duration_configured then raise exception 'Service duration is not configured yet. Please contact Malak.'; end if;
  if p_location_type not in ('studio','home') then raise exception 'Invalid service location.'; end if;
  if p_location_type='home' and (not svc.home_service_enabled or nullif(trim(coalesce(p_event_address,'')),'') is null) then raise exception 'Home service is not available for this service.'; end if;
  if p_appointment_date < (now() at time zone 'Africa/Casablanca')::date then raise exception 'Please choose a future date.'; end if;
  select * into av from public.availability where day_of_week=extract(dow from p_appointment_date)::int and is_working=true;
  if not found or av.opens_at is null then raise exception 'Availability is not configured for this day yet. Please contact Malak.'; end if;
- if extract(epoch from p_start_time)::integer + (svc.duration_minutes+av.buffer_minutes)*60 > 86400 then raise exception 'This duration cannot fit within the selected day.'; end if;\n finish:=p_start_time + make_interval(mins=>svc.duration_minutes+av.buffer_minutes);
+ if extract(epoch from p_start_time)::integer + (svc.duration_minutes+av.buffer_minutes)*60 > 86400 then raise exception 'This duration cannot fit within the selected day.'; end if;
+ finish:=p_start_time + make_interval(mins=>svc.duration_minutes+av.buffer_minutes);
  if p_start_time<av.opens_at or finish>av.closes_at then raise exception 'The selected time is outside working hours.'; end if;
  if av.break_starts_at is not null and tsrange(p_appointment_date+p_start_time,p_appointment_date+finish,'[)') && tsrange(p_appointment_date+av.break_starts_at,p_appointment_date+coalesce(av.break_ends_at,av.break_starts_at),'[)') then raise exception 'The selected time overlaps a break.'; end if;
  if exists(select 1 from public.blocked_dates where blocked_date=p_appointment_date) then raise exception 'This date is unavailable.'; end if;
