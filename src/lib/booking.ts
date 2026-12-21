@@ -9,7 +9,7 @@ export type BookingInput = {
 export function validateBooking(input: BookingInput) {
   if (!input.fullName.trim()) return "fullName";
   if (!/^\+?[0-9\s()-]{8,18}$/.test(input.phone.trim())) return "phone";
-  if (!input.serviceId) return "service";
+  if (!input.serviceId) return "service";\n  if (!input.eventType.trim()) return "eventType";\n  if (input.email?.trim() && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(input.email.trim())) return "email";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date)) return "date";
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(input.time)) return "time";
   if (input.locationType === "home" && !input.eventAddress?.trim()) return "eventAddress";
