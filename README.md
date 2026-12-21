@@ -18,13 +18,13 @@ This repository is an actively developed application, not a finished production 
 - Supabase client configured to fail safely into demo mode when public environment variables are absent.
 - Supabase schema for profiles, services/translations, availability, blocked dates, appointments, status history, customer notes, cash payments, portfolio, reviews, notifications, device tokens and business settings.
 - Authenticated appointment request RPC with server-side working-hours, blocked-date, minimum-notice and overlap checks; booking requires an authenticated customer and configured availability.
-- Admin route with server-backed role check, appointment review/status actions and cash payment recording.
+- Admin route with server-backed role check, appointment review/status actions and cash payment recording; service price/duration editor; weekly availability and blocked-date screens. Service durations remain unconfirmed until an administrator saves them, and weekly hours start closed until configured.
 - Basic booking validation tests and GitHub Actions typecheck/test/web-export steps.
 
 Still required before a production launch:
 - Apply and validate the migrations on a real Supabase project; configure working hours, prices and actual service durations.
-- Full admin service/availability/portfolio/customer management, CSV exports and reporting screens.
-- Complete cancellation/rescheduling workflow, push delivery backend/Edge Functions, account deletion workflow, and notification automation.
+- Full portfolio image/category upload management, customer management, CSV exports, detailed calendar and reporting screens.
+- Complete cancellation/rescheduling workflow and automatic booking/reminder notifications. Optional secured push-send and self-service account-deletion Edge Functions are provided under supabase/functions; deploy and test them before enabling in production.
 - Full RTL, accessibility, device, integration and security QA; rate limiting/abuse controls and backup/retention policies.
 - Replace sample gallery imagery with Malak-approved photos. Current remote gallery pictures are clearly demo placeholders.
 - Complete the privacy and terms templates and obtain Moroccan legal/CNDP review.
@@ -55,7 +55,7 @@ Never put a Supabase service-role key in an Expo public variable or mobile bundl
 ## Supabase setup
 
 1. Create a Supabase project.
-2. Apply migrations in order from `supabase/migrations` using the Supabase CLI or SQL editor.
+2. Apply migrations in order from `supabase/migrations` using the Supabase CLI or SQL editor. Deploy optional Edge Functions with `supabase functions deploy send-push` and `supabase functions deploy delete-account` after configuring Supabase secrets.
 3. Add the URL and anon/publishable key to `.env`.
 4. Create a customer account for Malak, then follow `supabase/ADMIN_SETUP.md` to promote that exact profile to administrator using trusted SQL.
 5. Configure weekly availability and review seeded service durations. Set prices only after Malak confirms them.
