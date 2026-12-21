@@ -50,7 +50,15 @@
   "evening": "Maquillage soirée",
   "natural": "Maquillage naturel",
   "special": "Occasion spéciale",
-  "photoshoot": "Shooting photo",
+  "photoshoot": "Maquillage shooting",
   "portfolioNote": "Galerie de démonstration — photos à remplacer par les créations de Malak.",
-  "durationPending": "Durée à confirmer"
+  "durationPending": "Durée à confirmer",
+  "bridalDescription": "Un maquillage sur mesure pour votre mariage.",
+  "engagementDescription": "Une mise en beauté lumineuse pour vos fiançailles.",
+  "soft-glam": "Maquillage soft glam",
+  "soft-glamDescription": "Une mise en beauté douce et raffinée.",
+  "eveningDescription": "Un maquillage élégant pour vos soirées.",
+  "naturalDescription": "Une beauté fraîche et naturelle.",
+  "specialDescription": "Un look sur mesure pour vos moments précieux.",
+  "photoshootDescription": "Un maquillage adapté à la photographie."
 }
